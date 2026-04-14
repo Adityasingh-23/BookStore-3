@@ -1,0 +1,25 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+
+const app = express();
+app.use(express.json());
+app.use(cors());
+
+const productRoutes = require('./Routes/productRoutes');
+const authRoutes = require("./Routes/authRoutes");
+const contactRoutes = require("./Routes/contactRoutes");
+
+app.use('/api/bookdata', productRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/contact", contactRoutes);
+
+// ✅ FIXED CONNECTION
+mongoose.connect('mongodb+srv://adityasingh127867_db_user:sjJHTLGckcumyK8J@cluster0.b84vi39.mongodb.net/?appName=Cluster0')
+  .then(() => console.log('✅ Database connected'))
+  .catch(err => console.log(err));
+
+const PORT = process.env.PORT || 5001;
+app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+
+module.exports = app;
